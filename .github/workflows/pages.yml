@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -19,35 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Bootstrap binary assets once from previous commit
-        run: |
-          set -euo pipefail
-          BASE="https://raw.githubusercontent.com/zzbarbaros-png/zzbarbaros-png.github.io/14328f3eaf17558ffb0bdcefc6387ff45d7f3a9b"
-          changed=0
-          mkdir -p assets/fonts
-          check_and_fetch() {
-            local file="$1"
-            local sha="$2"
-            if [ ! -f "$file" ]; then
-              curl -fsSL "$BASE/$file" -o "$file"
-              echo "$sha  $file" | sha256sum -c -
-              changed=1
-            fi
-          }
-          check_and_fetch "assets/photo.jpg" "420893d1dd6f0ad5b633fc8794fdd65d5b4104ec9953e174eae077ade5072ada"
-          check_and_fetch "assets/fonts/DMMono-400-latin-ext.woff2" "a52e19ebe0398c9c0f8fa28a0c5e9a6bc324f35d9f0881c9aa407d10af447175"
-          check_and_fetch "assets/fonts/DMMono-400-latin.woff2" "e1896b13b2b1bb112fac2f9571bd6c40e118746e77a4511edbf43fbb41bf3e1e"
-          check_and_fetch "assets/fonts/DMMono-500-latin-ext.woff2" "8711f938c3f04f91e35ae64ebc7f2eecd800d2ae1c3542f6c837c758a50422f5"
-          check_and_fetch "assets/fonts/DMMono-500-latin.woff2" "9964608a849396bd00c4bfd7034afe03486469dcf20b4f6b8cbdfdd310369951"
-          check_and_fetch "assets/fonts/GeistPixel-400-latin-ext.woff2" "1c39e955df2196b750d3d1b0b0524be4616937f326dc372a8f0fc9feab5a695f"
-          check_and_fetch "assets/fonts/GeistPixel-400-latin.woff2" "91908116d010c831ee9c5b8a2c2d4a75960c3d1a7fae10cc2cda1ab2427758e1"
-          if [ "$changed" -eq 1 ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/photo.jpg assets/fonts/*.woff2
-            git commit -m "Add photo and font binary assets"
-            git push
-          fi
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
