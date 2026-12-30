@@ -40,6 +40,10 @@ h2{margin:0 0 12px;font-weight:500;font-size:11.8px;letter-spacing:.12em;text-tr
 .job h3{margin:0;font-size:19.1px;font-weight:500}
 .job .sub{color:var(--muted);font-size:15px;margin-bottom:6px}
 ul{margin:.4rem 0 0;padding-left:1.2rem}li{margin-bottom:.3rem}
+section a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+section a:hover{text-decoration:underline}
+.cert-link{margin-top:8px}
+.cert-link .btn{padding:8px 14px}
 footer{color:var(--muted);font-size:11.8px;text-align:center;margin-top:28px}
 .print-only{display:none}
 @media(max-width:560px){.hero{flex-direction:column;align-items:flex-start}}
@@ -58,7 +62,7 @@ footer{color:var(--muted);font-size:11.8px;text-align:center;margin-top:28px}
   header{margin-bottom:10px}
   h1{font-size:22.25pt}
   .hero img{width:100px;height:129px;box-shadow:none}
-  .actions,footer{display:none}
+  .actions,footer,.cert-link{display:none}
   .print-only{display:block}
   .stats{margin:12px 0}
   .stat{padding:8px}.stat b{font-size:13.75pt}
@@ -92,6 +96,14 @@ def render(lang):
     )
     edu = "".join(
         f'<div class="job"><h3>{e["title"]}</h3><div class="sub">{e["sub"]}</div></div>' for e in t["education"]
+    )
+    certs = "".join(
+        f'<div class="job"><div class="jh"><h3>{c["title"]}</h3><span class="per">{c["date"]}</span></div>'
+        f'<div class="sub">{c["issuer"]}</div>'
+        f'<ul><li>{t["credential_label"]}: {c["credential_id"]}</li>'
+        f'<li>{t["verify_label"]}: <a href="{c["url"]}" target="_blank" rel="noopener">{c["url"]}</a></li></ul>'
+        f'<div class="cert-link"><a class="btn ghost" href="{c["url"]}" target="_blank" rel="noopener">{c["link_label"]}</a></div></div>'
+        for c in t["certifications"]
     )
     return f"""<!DOCTYPE html>
 <html lang="{t["lang"]}">
@@ -135,6 +147,7 @@ def render(lang):
 </div>
 <section><h2>{t["experience_title"]}</h2>{jobs}</section>
 <section><h2>{t["education_title"]}</h2>{edu}</section>
+<section><h2>{t["certifications_title"]}</h2>{certs}</section>
 <footer>&copy; {P["name"]}</footer>
 </div>
 <script>document.getElementById('mail').addEventListener('click',function(){{try{{navigator.clipboard.writeText('{P["email"]}');this.textContent='{t["copied_label"]}'}}catch(e){{}}}});</script>

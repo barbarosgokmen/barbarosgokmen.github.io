@@ -53,6 +53,16 @@ en:
   education:
     - {title: "Bolu Abant &#304;zzet Baysal University", sub: "Bachelor&rsquo;s Degree, Tourism &amp; Travel Services Management &middot; 1993 &ndash; 1997"}
     - {title: "TED Karab&uuml;k College", sub: "Anatolian High School (English-medium) &middot; 1985 &ndash; 1992"}
+  certifications_title: "Certifications"
+  credential_label: "Credential ID"
+  verify_label: "Verify certificate"
+  certifications:
+    - title: "Prompt Engineering for Everyone"
+      issuer: "Cognitive Class &ndash; IBM Skills Network"
+      date: "Dec 2026"
+      credential_id: "2ab793ab2a5540f18f3a2a4fdbf8117e"
+      url: "https://courses.cognitiveclass.ai/certificates/2ab793ab2a5540f18f3a2a4fdbf8117e"
+      link_label: "View Certificate"
 
 tr:
   lang: "tr"
@@ -100,3 +110,13 @@ tr:
   education:
     - {title: "Bolu Abant &#304;zzet Baysal &Uuml;niversitesi", sub: "Lisans, Turizm &#304;&#351;letmecili&#287;i / Seyahat Acentecili&#287;i ve Otel &#304;&#351;letmecili&#287;i &middot; 1993 &ndash; 1997"}
     - {title: "TED Karab&uuml;k Koleji", sub: "Anadolu Lisesi (&#304;ngilizce e&#287;itim) &middot; 1985 &ndash; 1992"}
+  certifications_title: "Sertifikalar"
+  credential_label: "Sertifika No"
+  verify_label: "Sertifikay&#305; do&#287;rula"
+  certifications:
+    - title: "Prompt Engineering for Everyone"
+      issuer: "Cognitive Class &ndash; IBM Skills Network"
+      date: "Ara 2026"
+      credential_id: "2ab793ab2a5540f18f3a2a4fdbf8117e"
+      url: "https://courses.cognitiveclass.ai/certificates/2ab793ab2a5540f18f3a2a4fdbf8117e"
+      link_label: "Sertifikay&#305; G&ouml;r&uuml;nt&uuml;le"
