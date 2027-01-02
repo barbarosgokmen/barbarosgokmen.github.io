@@ -53,24 +53,26 @@ footer{color:var(--muted);font-size:11.8px;text-align:center;margin-top:28px}
  .jh{flex-wrap:nowrap}
  section p,.job li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
  .profile-notes section p{text-align:left}
- .job li{margin-bottom:2px}
-  @page{size:A4;margin:12mm}
+ .job li{margin-bottom:1px}
+  @page{size:A4;margin:10mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{background:#fff;font-size:8.5pt;line-height:1.5}
-   .role,.meta,.job .sub{font-size:8.5pt} .job h3{font-size:10.8pt} .per,h2,.stat span{font-size:6.7pt}
+  body{background:#fff;font-size:8.1pt;line-height:1.4}
+   .role,.meta,.job .sub{font-size:8.1pt} .job h3{font-size:10.4pt} .per,h2,.stat span{font-size:6.4pt}
   .wrap{max-width:none;padding:0}
-  header{margin-bottom:10px}
-  h1{font-size:22.25pt}
-  .hero img{width:100px;height:129px;box-shadow:none}
+  header{margin-bottom:7px}
+  h1{font-size:21pt}
+  .hero img{width:90px;height:116px;box-shadow:none}
   .actions,footer,.cert-link{display:none}
   .print-only{display:block}
-  .stats{margin:12px 0}
-  .stat{padding:8px}.stat b{font-size:13.75pt}
-  section{padding:8px 14px;margin-bottom:7px;break-inside:avoid}
-  section h2{margin-bottom:6px}
+  .stats{margin:8px 0}
+  .stat{padding:5px}.stat b{font-size:13pt}
+  section{padding:5px 12px;margin-bottom:4px;break-inside:avoid}
+  section h2{margin-bottom:4px}
   section p{margin:0}
-  .profile-notes{grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:8px;break-inside:avoid}
-  .job{margin-bottom:9px;break-inside:avoid}
+  ul{margin-top:2px;padding-left:1.1rem}
+  .profile-notes{grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:7px;break-inside:avoid}
+  .job{margin-bottom:5px;break-inside:avoid}
+  .job .sub{margin-bottom:3px}
 }
 """
 
